@@ -48,3 +48,4 @@ The owner chose a balanced two-column lesson grid, collapsing below 768px. Cente
 Use 16, 18, 24, 36 and 64px at weights 400 and 700. Padauk uses 94% scale, line height 1.7 and its available bold face for headings. Keep Myanmar spacing natural.
 One primary action per screen. Use cards for lessons, a labeled input for a short prompt, inline feedback for errors and plain text for empty and loading states. No modal or table for reading tasks. Write as a friendly teacher. Use “Try a lesson” and “သင်ခန်းစာ စမ်းကြည့်မယ်”.
 The compact mobile header uses a 44px menu target and a full-width list overlay below the header row that leaves the page in place at widths up to 980px. Keep language and theme controls visible.
+English paragraphs, quotations and labels use the reading-size token (0.9375rem). Keep form controls at 1rem.

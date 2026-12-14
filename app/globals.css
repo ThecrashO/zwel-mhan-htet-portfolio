@@ -478,3 +478,15 @@ header.wrap nav a {
     font-size: 14px;
   }
 }
+
+/* Keep the English reading size consistent across page introductions and cards. */
+html:lang(en) {
+  --reading-size: 0.9375rem;
+}
+html:lang(en) main :is(p, blockquote, label) {
+  font-size: var(--reading-size);
+  line-height: 1.65;
+}
+html:lang(en) main select {
+  font-size: 1rem;
+}

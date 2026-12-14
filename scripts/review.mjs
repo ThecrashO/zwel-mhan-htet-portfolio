@@ -49,6 +49,11 @@ async function check(width, theme) {
         "page",
       );
       await expect(p.locator("h1")).toHaveCount(1);
+      if (lang === "en")
+        await expect(p.locator("main p").first()).toHaveCSS(
+          "font-size",
+          "15px",
+        );
       await p.evaluate(() => document.fonts.ready);
       expect(
         await p.locator("header").evaluate((el) => el.offsetHeight),
