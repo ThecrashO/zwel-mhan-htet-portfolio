@@ -1,3 +1,4 @@
+import { Navigation } from "@/components/navigation";
 import en from "@/messages/en.json";
 import my from "@/messages/my.json";
 import { NextIntlClientProvider } from "@/components/provider";
@@ -49,13 +50,13 @@ export function portfolio(page: Section) {
     const other = lang === "my" ? "en" : "my";
     return (
       <NextIntlClientProvider locale={lang} messages={t} timeZone="UTC">
-        <header className="wrap flex justify-between gap-2 items-center py-6 border-b border-border">
+        <header className="wrap flex justify-between gap-2 items-center py-2 border-b border-border">
           <a
             className="flex items-center gap-2 font-bold md:text-lg"
             href={home}
           >
             <svg
-              width="42"
+              width="32"
               viewBox="0 0 46 38"
               className="text-primary shrink-0"
               fill="currentColor"
@@ -65,7 +66,7 @@ export function portfolio(page: Section) {
             </svg>
             {t.brand}
           </a>
-          <nav className="site-nav flex font-bold">
+          <Navigation>
             {pages.map((key) => (
               <a
                 key={key}
@@ -75,11 +76,11 @@ export function portfolio(page: Section) {
                 {t[key]}
               </a>
             ))}
-          </nav>
+          </Navigation>
           <div className="flex items-center gap-2">
             <a
               lang={other}
-              className="inline-flex items-center gap-2 min-h-12 px-2 font-bold"
+              className="inline-flex items-center gap-2 min-h-11 px-2 font-bold"
               href={"/" + other + "/" + suffix}
             >
               <Languages size={18} />

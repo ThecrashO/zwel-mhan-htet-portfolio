@@ -47,3 +47,4 @@ Restore the logo, large name, full-width portrait and blue marks from f9e8f4b. U
 The owner chose a balanced two-column lesson grid, collapsing below 768px. Center content within 1120px with gutters of 16, 32 and 48px. Space steps are 4, 8, 12, 16, 24, 32, 48 and 64px. Cards use a 16px radius and a single diffuse shadow. Use pills for actions and a visible focus ring.
 Use 16, 18, 24, 36 and 64px at weights 400 and 700. Padauk uses 94% scale, line height 1.7 and its available bold face for headings. Keep Myanmar spacing natural.
 One primary action per screen. Use cards for lessons, a labeled input for a short prompt, inline feedback for errors and plain text for empty and loading states. No modal or table for reading tasks. Write as a friendly teacher. Use “Try a lesson” and “သင်ခန်းစာ စမ်းကြည့်မယ်”.
+The compact mobile header uses a 44px menu target and a right-aligned dropdown at widths up to 980px. Keep language and theme controls visible.

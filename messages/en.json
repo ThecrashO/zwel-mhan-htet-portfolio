@@ -49,5 +49,7 @@
   "first": "Zwel Mhan",
   "last": "Htet",
   "hero": "I help beginners use AI for everyday tasks, one practical lesson at a time.",
-  "aboutMe": "About me"
+  "aboutMe": "About me",
+  "openMenu": "Open menu",
+  "closeMenu": "Close menu"
 }

@@ -12,8 +12,24 @@ async function check(width, theme) {
   p.on("pageerror", (e) => errors.push(e.message));
   p.setDefaultTimeout(9000);
   await p.goto(base + "/en/");
+  const burger = p.locator(".burger");
+  async function navigate(index) {
+    if (width <= 980) await burger.click();
+    await p.locator("nav a").nth(index).click();
+  }
+  if (width <= 980) {
+    await expect(p.locator("nav")).toBeHidden();
+    await burger.click();
+    await expect(p.locator("nav")).toBeVisible();
+    await p.screenshot({ path: "/tmp/menu-" + width + "-" + theme + ".png" });
+    await p.keyboard.press("Escape");
+    await expect(burger).toBeFocused();
+    await burger.click();
+    await p.mouse.click(8, 320);
+    await expect(p.locator("nav")).toBeHidden();
+  } else await expect(burger).toBeHidden();
   for (const [i, section] of ["", "lessons/", "about/", "contact/"].entries()) {
-    if (i) await p.locator("nav a").nth(i).click();
+    if (i) await navigate(i);
     for (const lang of ["en", "my"]) {
       if (lang === "my") await p.locator("header a[lang]").click();
       await expect(p).toHaveURL(base + "/" + lang + "/" + section);
@@ -23,6 +39,9 @@ async function check(width, theme) {
       );
       await expect(p.locator("h1")).toHaveCount(1);
       await p.evaluate(() => document.fonts.ready);
+      expect(
+        await p.locator("header").evaluate((el) => el.offsetHeight),
+      ).toBeLessThanOrEqual(72);
       if (
         await p.evaluate(
           () => document.documentElement.scrollWidth > innerWidth,
@@ -58,10 +77,10 @@ async function check(width, theme) {
     }
     await p.locator("header a[lang]").click();
   }
-  await p.locator("nav a").first().click();
+  await navigate(0);
   await p.locator('a[href$="#image"]').click();
   await expect(p.locator("details#image")).toHaveAttribute("open", "");
-  await p.locator("header button").click();
+  await p.locator("header button:not(.burger)").click();
   await p.locator("html." + (theme === "dark" ? "light" : "dark")).waitFor();
   if (theme === "light") {
     const section =
