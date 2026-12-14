@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@custom-variant dark (&:is(.dark *));
+
+:root {
+  --radius: 1rem;
+  --background: #fffaf3;
+  --foreground: #2b1d12;
+  --card: #ffffff;
+  --card-foreground: #2b1d12;
+  --primary: #c2410c;
+  --primary-foreground: #ffffff;
+  --secondary: #fdeedc;
+  --secondary-foreground: #2b1d12;
+  --muted: #f6ece0;
+  --muted-foreground: #6b5442;
+  --accent: #ffedd5;
+  --accent-foreground: #7c2d12;
+  --destructive: #b91c1c;
+  --border: #eadccb;
+  --input: #d9c4ac;
+  --ring: #c2410c;
+}
+.dark {
+  --background: #1c140d;
+  --foreground: #fbefe2;
+  --card: #261b12;
+  --card-foreground: #fbefe2;
+  --primary: #fb923c;
+  --primary-foreground: #1c140d;
+  --secondary: #33251a;
+  --secondary-foreground: #fbefe2;
+  --muted: #33251a;
+  --muted-foreground: #c9b29b;
+  --accent: #3d2a1a;
+  --accent-foreground: #fed7aa;
+  --destructive: #f87171;
+  --border: #3d2d20;
+  --input: #57412e;
+  --ring: #fb923c;
+}
+
+@theme inline {
+ --color-background:var(--background);
+ --color-foreground:var(--foreground);
+ --color-card:var(--card);
+ --color-card-foreground:var(--card-foreground);
+ --color-primary:var(--primary);
+ --color-primary-foreground:var(--primary-foreground);
+ --color-secondary:var(--secondary);
+ --color-secondary-foreground:var(--secondary-foreground);
+ --color-muted:var(--muted);
+ --color-muted-foreground:var(--muted-foreground);
+ --color-accent:var(--accent);
+ --color-accent-foreground:var(--accent-foreground);
+ --color-destructive:var(--destructive);
+ --color-border:var(--border);
+ --color-input:var(--input);
+ --color-ring:var(--ring);
+}
+body{background:var(--background);color:var(--foreground);font-family:var(--body),var(--padauk),sans-serif;--mm-scale:94%}
+h1,h2,h3{font-family:var(--display),var(--padauk),sans-serif;font-weight:700;line-height:1.12}
+h1{font-size:clamp(2.25rem,5vw,4rem);letter-spacing:-.04em}
+h2{font-size:2.25rem}h3{font-size:1.5rem}
+:lang(my){line-height:1.7;letter-spacing:normal}
+main[lang=my]{font-size:var(--mm-scale)}
+[data-slot=button],button{min-height:44px;height:auto;border-radius:999px;font-size:1rem;white-space:normal;padding:8px 16px;font-weight:700;cursor:pointer}
+[data-slot=card]{display:block;padding:24px;border-radius:var(--radius);box-shadow:0 12px 32px color-mix(in srgb,var(--foreground) 7%,transparent);background:var(--card);color:var(--card-foreground);font-size:1rem}
+.dark [data-slot=card]{border:1px solid var(--border)}
+input[data-slot=input]{height:48px;font-size:1rem;border:1px solid var(--muted-foreground)}
+:focus-visible{outline:3px solid var(--ring);outline-offset:3px}
+h1,h3{text-wrap:balance}h1:lang(my){font-size:clamp(2.25rem,4.7vw,3.76rem)}

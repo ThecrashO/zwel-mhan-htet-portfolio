@@ -1,2 +1,10 @@
 .vercel/
 .env*
+.vercel
+
+.next/
+node_modules/
+.ui-review/
+*.tsbuildinfo
+next-env.d.ts
+!.env.example
