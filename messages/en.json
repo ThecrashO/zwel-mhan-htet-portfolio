@@ -35,5 +35,15 @@
   "story": "I teach AI by starting with a familiar task. We try a prompt, change one detail and compare the results. That way you can see what works and use it in your own projects.",
   "follow": "Follow on Facebook",
   "service": "Message my service page",
-  "portrait": "Zwel Mhan Htet speaking into a microphone"
+  "portrait": "Zwel Mhan Htet speaking into a microphone",
+  "home": "Home",
+  "explore": "Explore the lessons",
+  "introLessons": "Choose a lesson, open the example and try it in your preferred AI tool.",
+  "method": "How I teach",
+  "practice": "Try changing the audience in a writing prompt or the lighting in an image prompt. Keep everything else the same so you can spot the difference.",
+  "updates": "AI tips and updates",
+  "news": "Follow my main Facebook page for AI lessons and examples you can try at home.",
+  "questions": "Questions about AI?",
+  "ask": "Send a Facebook message with the task you want to tackle and what you’ve tried so far.",
+  "reach": "Choose the Facebook page that fits your question."
 }

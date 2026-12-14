@@ -1,55 +1,81 @@
-import { chromium } from "@playwright/test";
+import { chromium, expect } from "@playwright/test";
 const browser = await chromium.launch({
   executablePath: process.env.CHROMIUM_PATH || "/usr/bin/chromium",
 });
+const base = process.env.SITE || "http://127.0.0.1:3982";
+const errors = [];
+async function check(width, theme) {
+  const p = await browser.newPage({
+    viewport: { width, height: 850 },
+    colorScheme: theme,
+  });
+  p.on("pageerror", (e) => errors.push(e.message));
+  p.setDefaultTimeout(9000);
+  await p.goto(base + "/en/");
+  for (const [i, section] of ["", "lessons/", "about/", "contact/"].entries()) {
+    if (i) await p.locator("nav a").nth(i).click();
+    for (const lang of ["en", "my"]) {
+      if (lang === "my") await p.locator("header a[lang]").click();
+      await expect(p).toHaveURL(base + "/" + lang + "/" + section);
+      await expect(p.locator("nav a").nth(i)).toHaveAttribute(
+        "aria-current",
+        "page",
+      );
+      await expect(p.locator("h1")).toHaveCount(1);
+      await p.evaluate(() => document.fonts.ready);
+      if (
+        await p.evaluate(
+          () => document.documentElement.scrollWidth > innerWidth,
+        )
+      )
+        throw Error("overflow " + p.url() + width);
+      await p.screenshot({
+        fullPage: true,
+        path:
+          ".ui-review/2026-12-14/pages/" +
+          (section.slice(0, -1) || "home") +
+          "-" +
+          width +
+          "-" +
+          theme +
+          "-" +
+          lang +
+          ".png",
+      });
+      if (i === 1) {
+        await p.locator("summary").first().click();
+        const quote = p.locator("blockquote").first();
+        const initial = await quote.innerText();
+        await p.locator("select").selectOption("1");
+        await expect(quote).not.toHaveText(initial);
+        await p.locator("summary").last().click();
+        await expect(p.locator("blockquote").last()).toBeVisible();
+      }
+      if (i === 3)
+        await expect(
+          p.locator('main a[href^="https://www.facebook.com/"]'),
+        ).toHaveCount(2);
+    }
+    await p.locator("header a[lang]").click();
+  }
+  await p.locator("nav a").first().click();
+  await p.locator('a[href$="#image"]').click();
+  await expect(p.locator("details#image")).toHaveAttribute("open", "");
+  await p.locator("header button").click();
+  await p.locator("html." + (theme === "dark" ? "light" : "dark")).waitFor();
+  if (theme === "light") {
+    const section =
+      width === 375 ? "lessons" : width === 768 ? "about" : "contact";
+    await p.goto(base + "/my/#" + section);
+    await expect(p).toHaveURL(base + "/my/" + section + "/");
+  }
+  await p.close();
+}
 try {
   for (const width of [375, 768, 1280])
-    for (const theme of ["light", "dark"]) {
-      const p = await browser.newPage({
-        viewport: { width, height: 850 },
-        colorScheme: theme,
-      });
-      p.setDefaultTimeout(12000);
-      p.on("pageerror", (e) => console.log(e.message.slice(0, 140)));
-      await p.goto((process.env.SITE || "http://127.0.0.1:3982") + "/en/", {
-        waitUntil: "networkidle",
-      });
-      for (const lang of ["en", "my"]) {
-        if (lang === "my") await p.getByText("မြန်မာ", { exact: true }).click();
-        await p.locator("html[lang=" + lang + "] main").waitFor();
-        await p.evaluate(() => document.fonts.ready);
-        if (
-          await p.evaluate(
-            () => document.documentElement.scrollWidth > innerWidth,
-          )
-        )
-          throw Error("overflow");
-        await p.screenshot({
-          path:
-            ".ui-review/" +
-            new Date().toISOString().slice(0, 10) +
-            "/home-" +
-            width +
-            "-" +
-            theme +
-            "-" +
-            lang +
-            ".png",
-          fullPage: true,
-        });
-      }
-      await p.locator("summary").first().click();
-      const output = p.locator("blockquote").first();
-      const initial = await output.innerText();
-      await p.locator("select").selectOption("1");
-      if(initial===await output.innerText()) throw Error("Prompt unchanged");
-      await p.locator("summary").last().click();
-      await p.locator("blockquote").last().waitFor();
-      await p.locator("header button").click();
-      await p.locator("html."+(theme==="dark"?"light":"dark")).waitFor();
-      if(await p.locator("footer a").count()!==2)throw Error("Contact links missing");
-      await p.close();
-    }
+    await Promise.all(["light", "dark"].map((theme) => check(width, theme)));
+  expect(errors).toEqual([]);
+  console.log("48 page views passed");
 } finally {
   await browser.close();
 }

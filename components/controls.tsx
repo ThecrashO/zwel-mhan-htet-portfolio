@@ -2,7 +2,7 @@
 import { Button } from "./ui/button";
 import { Sun, Moon } from "lucide-react";
 import { useTheme } from "next-themes";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useTranslations } from "next-intl";
 export function Theme() {
   const { resolvedTheme, setTheme } = useTheme();
@@ -42,4 +42,36 @@ export function Prompt() {
       </blockquote>
     </>
   );
+}
+
+export function OpenExample() {
+  useEffect(() => {
+    function reveal() {
+      const target = document.getElementById(location.hash.slice(1));
+      if (target instanceof HTMLDetailsElement) {
+        target.open = true;
+        target.scrollIntoView();
+      }
+    }
+    reveal();
+    window.addEventListener("hashchange", reveal);
+    return () => window.removeEventListener("hashchange", reveal);
+  }, []);
+  return null;
+}
+export function LegacyLinks() {
+  useEffect(() => {
+    function redirect() {
+      const section = location.hash.slice(1);
+      if (["about", "lessons", "contact"].includes(section)) {
+        location.replace(
+          "/" + document.documentElement.lang + "/" + section + "/",
+        );
+      }
+    }
+    redirect();
+    window.addEventListener("hashchange", redirect);
+    return () => window.removeEventListener("hashchange", redirect);
+  }, []);
+  return null;
 }
