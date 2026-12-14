@@ -127,34 +127,6 @@ export function portfolio(page: Section) {
                   </div>
                 </div>
               </section>
-              <section className="page-section">
-                <div className="wrap">
-                  <strong className="eyebrow">{t.heading}</strong>
-                  <h2 className="mt-4">
-                    {t.action}
-                    <span className="text-primary">.</span>
-                  </h2>
-                  <div className="card-grid mt-8">
-                    {[t.lesson, t.image].map((name, i) => (
-                      <a
-                        key={name}
-                        className="lesson-link"
-                        href={home + "lessons/#" + (i ? "image" : "prompt")}
-                      >
-                        <Card className="flex items-center">
-                          <div className="flex items-center gap-4 w-full min-w-0">
-                            <span className="text-primary shrink-0">
-                              {i ? <ImageIcon /> : <TextCursorInput />}
-                            </span>
-                            <h3>{name}</h3>
-                            <ArrowRight className="ml-auto shrink-0" />
-                          </div>
-                        </Card>
-                      </a>
-                    ))}
-                  </div>
-                </div>
-              </section>
             </>
           )}
           {page === "lessons" && (

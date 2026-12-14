@@ -94,7 +94,17 @@ async function check(width, theme) {
     await p.locator("header a[lang]").click();
   }
   await navigate(0);
-  await p.locator('a[href$="#image"]').click();
+  for (const lang of ["en", "my"]) {
+    await p.goto(base + "/" + lang + "/");
+    await expect(p.locator("main > section")).toHaveCount(1);
+    await expect(p.locator(".blue-hero")).toBeVisible();
+    await expect(p.locator("main [data-slot='card']")).toHaveCount(0);
+    await expect(p.locator(".hero-actions a").first()).toHaveAttribute(
+      "href",
+      "/" + lang + "/lessons/",
+    );
+  }
+  await p.goto(base + "/en/lessons/#image");
   await expect(p.locator("details#image")).toHaveAttribute("open", "");
   await p.locator("header button:not(.burger)").click();
   await p.locator("html." + (theme === "dark" ? "light" : "dark")).waitFor();
