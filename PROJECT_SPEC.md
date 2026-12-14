@@ -1,5 +1,5 @@
 # Zwel Mhan Htet
-Last synced with code 550061b on 2026-12-14
+Last synced with code b2d57fb on 2026-12-14
 ## Audience and goal
 Beginners discover Zwel's AI teaching, try sample prompts and contact him through Facebook.
 ## Live behavior
@@ -14,4 +14,4 @@ FR-4 Visitors can switch between English and Burmese pages and toggle light and 
 
 FR-5 Each locale has distinct Home, Lessons, About and Contact pages. The language selector preserves the page. Home lesson links open the selected example. Existing localized home bookmarks with #lessons, #about or #contact redirect to the matching page.
 2026-12-14 The owner requested the original blue design again. It supersedes Warm & Friendly and retains all localized routes, interactive lessons and dark mode.
-FR-6 The compact header keeps theme and language visible. Navigation collapses into a hamburger menu through 980px and closes on selection, Escape or outside interaction.
+FR-6 The compact header keeps theme and language visible. Navigation collapses into an inline list toggled by a hamburger button through 980px and closes on selection, Escape or outside interaction.
