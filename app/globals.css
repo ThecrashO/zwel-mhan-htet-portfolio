@@ -394,43 +394,50 @@ header.wrap nav a {
   header.wrap > div:not(.navigation) {
     gap: 4px;
   }
+  header.wrap {
+    flex-wrap: wrap;
+  }
   .navigation {
-    order: 3;
+    display: contents;
   }
   .burger {
+    order: 3;
     display: grid;
     place-items: center;
     color: var(--foreground);
-    border-radius: 12px;
   }
   .burger[aria-expanded="true"] {
-    background: var(--secondary);
     color: var(--primary);
   }
   .burger[aria-expanded="false"] + nav {
     display: none;
   }
   .site-nav {
-    position: absolute;
-    right: 0;
-    top: 100%;
-    width: min(100%, 320px);
+    order: 4;
+    flex: 0 0 100%;
     flex-direction: column;
-    gap: 4px;
-    padding: 12px;
-    border-radius: var(--radius);
-    background: var(--card);
-    border: 1px solid var(--border);
-    box-shadow: 0 12px 32px color-mix(in srgb, var(--navy) 16%, transparent);
+    gap: 0;
+    align-items: stretch;
   }
   header.wrap .site-nav a {
-    width: 100%;
-    padding-inline: 16px;
-    border-radius: 12px;
-  }
-  .site-nav a:not(:last-child):is(:hover, [aria-current]) {
-    background: var(--secondary);
+    color: var(--foreground);
+    background: transparent;
+    border-radius: 0;
+    border-top: 1px solid var(--border);
+    padding: 12px 4px;
     text-decoration: none;
+    justify-content: space-between;
+  }
+  header.wrap .site-nav a[aria-current],
+  header.wrap .site-nav a:hover {
+    color: var(--primary);
+  }
+  .site-nav a[aria-current]::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
   }
 }
 @media (max-width: 480px) {

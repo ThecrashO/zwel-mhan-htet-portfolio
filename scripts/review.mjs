@@ -14,6 +14,7 @@ async function check(width, theme) {
   await p.goto(base + "/en/");
   const burger = p.locator(".burger");
   async function navigate(index) {
+    await p.waitForLoadState("networkidle");
     if (width <= 980) await burger.click();
     await p.locator("nav a").nth(index).click();
   }
@@ -21,6 +22,13 @@ async function check(width, theme) {
     await expect(p.locator("nav")).toBeHidden();
     await burger.click();
     await expect(p.locator("nav")).toBeVisible();
+    expect(
+      await p.evaluate(
+        () =>
+          document.querySelector("nav").getBoundingClientRect().bottom <=
+          document.querySelector("main").getBoundingClientRect().top,
+      ),
+    ).toBe(true);
     await p.screenshot({ path: "/tmp/menu-" + width + "-" + theme + ".png" });
     await p.keyboard.press("Escape");
     await expect(burger).toBeFocused();
