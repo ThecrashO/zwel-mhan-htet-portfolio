@@ -397,7 +397,17 @@ header.wrap nav a {
   header.wrap {
     flex-wrap: wrap;
   }
+  header.wrap {
+    width: 100%;
+    padding-inline: 16px;
+  }
+  @media (min-width: 768px) {
+    header.wrap {
+      padding-inline: 32px;
+    }
+  }
   .navigation {
+    padding-inline: inherit;
     display: contents;
   }
   .burger {
@@ -413,8 +423,14 @@ header.wrap nav a {
     display: none;
   }
   .site-nav {
-    order: 4;
-    flex: 0 0 100%;
+    position: absolute;
+    inset: 100% 0 auto;
+    padding-inline: inherit;
+    background: var(--background);
+    border-bottom: 1px solid var(--border);
+    max-height: calc(100dvh - 60px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     flex-direction: column;
     gap: 0;
     align-items: stretch;

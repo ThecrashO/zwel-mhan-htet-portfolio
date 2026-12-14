@@ -20,15 +20,18 @@ async function check(width, theme) {
   }
   if (width <= 980) {
     await expect(p.locator("nav")).toBeHidden();
+    const before = await p.locator("main").boundingBox();
     await burger.click();
     await expect(p.locator("nav")).toBeVisible();
     expect(
       await p.evaluate(
         () =>
-          document.querySelector("nav").getBoundingClientRect().bottom <=
+          document.querySelector("nav").getBoundingClientRect().bottom >
           document.querySelector("main").getBoundingClientRect().top,
       ),
     ).toBe(true);
+    expect(await p.locator("main").boundingBox()).toEqual(before);
+    expect((await p.locator("nav").boundingBox()).width).toBe(width);
     await p.screenshot({ path: "/tmp/menu-" + width + "-" + theme + ".png" });
     await p.keyboard.press("Escape");
     await expect(burger).toBeFocused();
