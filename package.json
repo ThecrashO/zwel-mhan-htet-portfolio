@@ -8,7 +8,8 @@
     "start": "next start",
     "lint": "eslint",
     "test": "vitest run",
-    "test:e2e": "node scripts/review.mjs"
+    "test:e2e": "node scripts/review.mjs",
+    "test:responsive": "node scripts/responsive-review.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

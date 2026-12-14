@@ -50,11 +50,8 @@ export function portfolio(page: Section) {
     const other = lang === "my" ? "en" : "my";
     return (
       <NextIntlClientProvider locale={lang} messages={t} timeZone="UTC">
-        <header className="wrap flex justify-between gap-2 items-center py-2 border-b border-border">
-          <a
-            className="flex items-center gap-2 font-bold md:text-lg"
-            href={home}
-          >
+        <header className="wrap site-header">
+          <a className="brand-link" href={home}>
             <svg
               width="32"
               viewBox="0 0 46 38"
@@ -77,10 +74,10 @@ export function portfolio(page: Section) {
               </a>
             ))}
           </Navigation>
-          <div className="flex items-center gap-2">
+          <div className="header-controls">
             <a
               lang={other}
-              className="inline-flex items-center gap-2 min-h-11 px-2 font-bold"
+              className="language-link"
               href={"/" + other + "/" + suffix}
             >
               <Languages size={18} />
@@ -93,64 +90,60 @@ export function portfolio(page: Section) {
           {page === "home" && <LegacyLinks />}
           {page === "home" && (
             <>
-              {" "}
               <section className="blue-hero">
-                <Image
-                  className="speaker"
-                  src="/teacher.jpg"
-                  alt={t.portrait}
-                  width={720}
-                  height={720}
-                  priority
-                />
-                <strong className="eyebrow">{t.role}</strong>
-                <h1 lang="en">
-                  {en.first}
-                  <br />
-                  {en.last}
-                  <span className="text-primary">.</span>
-                  <span className="signature" lang="my">
-                    {my.brand}
-                  </span>
-                </h1>
-                <p>{t.hero}</p>
-                <div className="flex flex-wrap gap-4 mt-8">
-                  <a className="pill" href={home + "lessons/"}>
-                    {t.explore}
-                    <ArrowRight size={18} />
-                  </a>
-                  <a className="pill alt" href={home + "about/"}>
-                    {t.aboutMe}
-                  </a>
+                <div className="wrap hero-layout">
+                  <div className="hero-copy">
+                    <strong className="eyebrow">{t.role}</strong>
+                    <h1 lang="en">
+                      {en.first}
+                      <br />
+                      {en.last}
+                      <span className="text-primary">.</span>
+                      <span className="signature" lang="my">
+                        {my.brand}
+                      </span>
+                    </h1>
+                    <p>{t.hero}</p>
+                    <div className="hero-actions">
+                      <a className="pill" href={home + "lessons/"}>
+                        {t.explore}
+                        <ArrowRight size={18} />
+                      </a>
+                      <a className="pill alt" href={home + "about/"}>
+                        {t.aboutMe}
+                      </a>
+                    </div>
+                  </div>
+                  <div className="hero-visual">
+                    <Image
+                      className="speaker"
+                      src="/teacher.jpg"
+                      alt={t.portrait}
+                      width={720}
+                      height={720}
+                      sizes="(max-width: 767px) 100vw, 50vw"
+                      priority
+                    />
+                  </div>
                 </div>
-                <svg aria-hidden="true" viewBox="0 0 160 105" className="art">
-                  <path d="M5 63Q78 102 81 40C84 -14 20 54 98 62Q128 64 151 35M122 38L152 33L147 61" />
-                </svg>
-                <svg
-                  aria-hidden="true"
-                  className="art rays"
-                  viewBox="0 0 65 70"
-                >
-                  <path d="M6 36L14 6M20 44L52 17M28 58L59 53" />
-                </svg>
               </section>
-              <section className="py-16">
+              <section className="page-section">
                 <div className="wrap">
                   <strong className="eyebrow">{t.heading}</strong>
                   <h2 className="mt-4">
                     {t.action}
                     <span className="text-primary">.</span>
                   </h2>
-                  <div className="grid md:grid-cols-2 gap-6 mt-6">
+                  <div className="card-grid mt-8">
                     {[t.lesson, t.image].map((name, i) => (
                       <a
                         key={name}
-                        className="block"
+                        className="lesson-link"
                         href={home + "lessons/#" + (i ? "image" : "prompt")}
                       >
                         <Card className="flex items-center">
-                          <div className="flex items-center gap-4">
-                            <span className="text-primary">
+                          <div className="flex items-center gap-4 w-full min-w-0">
+                            <span className="text-primary shrink-0">
                               {i ? <ImageIcon /> : <TextCursorInput />}
                             </span>
                             <h3>{name}</h3>
@@ -165,12 +158,14 @@ export function portfolio(page: Section) {
             </>
           )}
           {page === "lessons" && (
-            <section id="lessons" className="bg-secondary py-16">
+            <section id="lessons" className="bg-secondary page-section">
               <OpenExample />
               <div className="wrap">
-                <h1>{t.heading}</h1>
-                <p className="mt-4 text-lg">{t.introLessons}</p>
-                <div className="grid md:grid-cols-2 gap-6 mt-8 items-start">
+                <div className="page-intro">
+                  <h1>{t.heading}</h1>
+                  <p className="mt-4">{t.introLessons}</p>
+                </div>
+                <div className="card-grid mt-8">
                   {[false, true].map((image) => (
                     <Card key={String(image)}>
                       <div className="flex justify-between items-center mb-6 text-primary">
@@ -194,19 +189,17 @@ export function portfolio(page: Section) {
             </section>
           )}
           {page === "about" && (
-            <section
-              id="about"
-              className="wrap grid md:grid-cols-3 items-center py-16 gap-8"
-            >
+            <section id="about" className="wrap about-layout page-section">
               <Image
                 src="/profile.jpg"
                 width={320}
                 height={320}
                 alt={t.brand}
-                className="rounded-2xl mx-auto"
+                className="about-portrait"
+                sizes="(max-width: 767px) 320px, 33vw"
                 loading="lazy"
               />
-              <div className="md:col-span-2 space-y-4">
+              <div className="about-copy space-y-4">
                 <strong className="text-primary">{t.about}</strong>
                 <h1>{t.brand}</h1>
                 <p className="text-lg">{t.bio}</p>
@@ -221,13 +214,15 @@ export function portfolio(page: Section) {
             </section>
           )}
           {page === "contact" && (
-            <section className="wrap py-16">
-              <h1>{t.contact}</h1>
-              <p className="text-lg mt-4">{t.reach}</p>
-              <div className="grid md:grid-cols-2 gap-6 mt-8">
+            <section className="wrap page-section">
+              <div className="page-intro">
+                <h1>{t.contact}</h1>
+                <p className="mt-4">{t.reach}</p>
+              </div>
+              <div className="card-grid mt-8">
                 {[true, false].map((service) => (
                   <Card key={String(service)}>
-                    <div className="flex flex-col gap-6 h-full items-start">
+                    <div className="contact-card">
                       <span className="text-primary">
                         {service ? (
                           <MessageCircle size={32} />
@@ -255,8 +250,8 @@ export function portfolio(page: Section) {
             </section>
           )}
         </main>
-        <footer className="bg-muted py-8">
-          <div className="wrap flex items-center justify-between flex-wrap gap-4">
+        <footer className="site-footer">
+          <div className="wrap footer-layout">
             <strong>
               {t.brand} · {t.role}
             </strong>
