@@ -4,7 +4,6 @@ import { NextIntlClientProvider } from "@/components/provider";
 import { Theme, Prompt, OpenExample, LegacyLinks } from "@/components/controls";
 import { Card } from "@/components/ui/card";
 import {
-  Sparkles,
   ArrowRight,
   ArrowUpRight,
   ImageIcon,
@@ -55,7 +54,15 @@ export function portfolio(page: Section) {
             className="flex items-center gap-2 font-bold md:text-lg"
             href={home}
           >
-            <Sparkles className="text-primary shrink-0" />
+            <svg
+              width="42"
+              viewBox="0 0 46 38"
+              className="text-primary shrink-0"
+              fill="currentColor"
+              aria-hidden="true"
+            >
+              <path d="M1 2H34L16 28H28L23 36H0L18 10H1ZM38 2H46L33 23H24Z" />
+            </svg>
             {t.brand}
           </a>
           <nav className="site-nav flex font-bold">
@@ -86,53 +93,53 @@ export function portfolio(page: Section) {
           {page === "home" && (
             <>
               {" "}
-              <section className="wrap grid items-center md:grid-cols-2 gap-8 py-12 md:py-16">
-                <div className="space-y-6">
-                  <strong className="inline-flex items-center gap-2 text-primary">
-                    <span className="w-8 h-1 bg-primary" />
-                    {t.role}
-                  </strong>
-                  <h1>
-                    {t.title}
-                    <span className="text-primary">.</span>
-                  </h1>
-                  <p className="text-lg text-muted-foreground">{t.bio}</p>
-                  <div className="flex flex-wrap gap-4">
-                    <a className="pill" href={home + "lessons/"}>
-                      {t.action}
-                      <ArrowRight size={18} />
-                    </a>
-                    <a className="pill alt" href={home + "contact/"}>
-                      {t.contact}
-                      <ArrowUpRight size={18} />
-                    </a>
-                  </div>
+              <section className="blue-hero">
+                <Image
+                  className="speaker"
+                  src="/teacher.jpg"
+                  alt={t.portrait}
+                  width={720}
+                  height={720}
+                  priority
+                />
+                <strong className="eyebrow">{t.role}</strong>
+                <h1 lang="en">
+                  {en.first}
+                  <br />
+                  {en.last}
+                  <span className="text-primary">.</span>
+                  <span className="signature" lang="my">
+                    {my.brand}
+                  </span>
+                </h1>
+                <p>{t.hero}</p>
+                <div className="flex flex-wrap gap-4 mt-8">
+                  <a className="pill" href={home + "lessons/"}>
+                    {t.explore}
+                    <ArrowRight size={18} />
+                  </a>
+                  <a className="pill alt" href={home + "about/"}>
+                    {t.aboutMe}
+                  </a>
                 </div>
-                <figure className="portrait">
-                  <Image
-                    src="/teacher.jpg"
-                    alt={t.portrait}
-                    width={720}
-                    height={720}
-                    priority
-                  />
-                  <svg
-                    aria-hidden="true"
-                    viewBox="0 0 90 90"
-                    className="absolute top-4 right-0 w-1/5 text-primary"
-                    fill="none"
-                    stroke="currentColor"
-                    strokeWidth="6"
-                    strokeLinecap="round"
-                  >
-                    <path d="M12 50L25 9M27 60L65 24M39 74L81 65" />
-                  </svg>
-                  <figcaption>{t.brand}</figcaption>
-                </figure>
+                <svg aria-hidden="true" viewBox="0 0 160 105" className="art">
+                  <path d="M5 63Q78 102 81 40C84 -14 20 54 98 62Q128 64 151 35M122 38L152 33L147 61" />
+                </svg>
+                <svg
+                  aria-hidden="true"
+                  className="art rays"
+                  viewBox="0 0 65 70"
+                >
+                  <path d="M6 36L14 6M20 44L52 17M28 58L59 53" />
+                </svg>
               </section>
-              <section className="bg-secondary py-12">
+              <section className="py-16">
                 <div className="wrap">
-                  <h2>{t.heading}</h2>
+                  <strong className="eyebrow">{t.heading}</strong>
+                  <h2 className="mt-4">
+                    {t.action}
+                    <span className="text-primary">.</span>
+                  </h2>
                   <div className="grid md:grid-cols-2 gap-6 mt-6">
                     {[t.lesson, t.image].map((name, i) => (
                       <a
