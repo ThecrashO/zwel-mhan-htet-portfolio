@@ -1,5 +1,5 @@
 # Zwel Mhan Htet
-Last synced with code fcb386d on 2026-12-14
+Last synced with code 7decc16 on 2026-12-14
 ## Audience and goal
 Beginners discover Zwel's AI teaching, try sample prompts and contact him through Facebook.
 ## Live behavior
@@ -13,3 +13,4 @@ No accounts, database, payments, submitted forms or required environment variabl
 FR-4 Visitors can switch between English and Burmese pages and toggle light and dark modes. The theme follows the device until changed. The static Next.js export uses local fonts and photos.
 
 FR-5 Each locale has distinct Home, Lessons, About and Contact pages. The language selector preserves the page. Home lesson links open the selected example. Existing localized home bookmarks with #lessons, #about or #contact redirect to the matching page.
+2026-12-14 The owner requested the original blue design again. It supersedes Warm & Friendly and retains all localized routes, interactive lessons and dark mode.
